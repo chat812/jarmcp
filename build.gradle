@@ -1,0 +1,69 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'com.jarmcp'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // MCP Java SDK
+    implementation 'io.modelcontextprotocol.sdk:mcp:0.10.0'
+
+    // ASM (OW2) for bytecode analysis
+    implementation 'org.ow2.asm:asm:9.7.1'
+    implementation 'org.ow2.asm:asm-commons:9.7.1'
+    implementation 'org.ow2.asm:asm-tree:9.7.1'
+
+    // SQLite JDBC
+    implementation 'org.xerial:sqlite-jdbc:3.47.1.0'
+
+    // Jackson for JSON
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.18.2'
+
+    // CFR decompiler
+    implementation 'org.benf:cfr:0.152'
+
+    // SLF4J for logging (to stderr for stdio MCP)
+    implementation 'org.slf4j:slf4j-simple:2.0.16'
+
+    // Test
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "failed", "skipped"
+        showStandardStreams = true
+        exceptionFormat "full"
+    }
+}
+
+application {
+    mainClass = 'com.jarmcp.Main'
+}
+
+shadowJar {
+    archiveBaseName.set('jarmcp')
+    archiveClassifier.set('')
+    archiveVersion.set('')
+    mergeServiceFiles()
+}
+
+jar {
+    manifest {
+        attributes 'Main-Class': 'com.jarmcp.Main'
+    }
+}
